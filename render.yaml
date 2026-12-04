@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: finsaathi
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: "python3 run_tests.py"
+    startCommand: "python3 app.py"
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Optional: set ANTHROPIC_API_KEY in the Render dashboard to use a real AI model.
+      - key: ANTHROPIC_API_KEY
+        sync: false

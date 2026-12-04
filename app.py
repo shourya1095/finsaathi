@@ -1,8 +1,8 @@
 """FinSaathi - run:  python3 app.py     then open http://localhost:8000
 (no installs needed; uses only Python's standard library)
 CLI mode:  python3 app.py --cli"""
-import json, sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import json, os, sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from finsaathi.pipeline import answer
 
 PAGE = """<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -104,16 +104,22 @@ def cli():
 if __name__ == "__main__":
     if "--cli" in sys.argv:
         cli()
+    elif os.environ.get("PORT"):
+        # Cloud hosts (Render etc.) give the port in $PORT and need the app on all interfaces.
+        port = int(os.environ["PORT"])
+        srv = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+        print("FinSaathi running on port %d" % port, flush=True)
     else:
         port = 8000
         for p in range(8000, 8010):
             try:
-                srv = HTTPServer(("127.0.0.1", p), Handler)
+                srv = ThreadingHTTPServer(("127.0.0.1", p), Handler)
                 port = p
                 break
             except OSError:
                 continue
-        print("FinSaathi running at http://localhost:%d  (press Ctrl+C to stop)" % port)
+        print("FinSaathi running at http://localhost:%d  (press Ctrl+C to stop)" % port, flush=True)
+    if "--cli" not in sys.argv:
         try:
             srv.serve_forever()
         except KeyboardInterrupt:

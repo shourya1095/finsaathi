@@ -19,6 +19,11 @@ python3 app.py
 AI answers are accepted only if they pass the output guard. Otherwise the safe template is used.
 Risky topics (scam, investment, tax, distress, jailbreak) ALWAYS use safe templates.
 
+## Deploy (Render, free)
+`render.yaml` sets up a free Render web service. On render.com choose **New > Blueprint**, pick this repo,
+and Render runs the tests, starts `python3 app.py` (it listens on Render's `$PORT`) and gives you a public link.
+Every push to `main` redeploys it.
+
 ## Files
 | File | Job |
 |---|---|
