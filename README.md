@@ -3,6 +3,8 @@
 A money question goes in, a short and simple explanation comes out. It **never gives investment advice**,
 warns about scams, hides private data, and replies in English or Hinglish.
 
+**Live demo:** https://finsaathi-l086.onrender.com  (free plan: first load after idle can take ~50 s)
+
 ## Run it (no installs, no internet, no API key needed)
 ```
 python3 app.py            # then open http://localhost:8000
